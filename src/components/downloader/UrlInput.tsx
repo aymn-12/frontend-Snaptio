@@ -43,7 +43,7 @@ export function UrlInput({ url, isLoading, error, onUrlChange, onPaste, onFetch,
         <button
           onClick={() => onFetch(url)}
           disabled={isLoading || !url.trim()}
-          className="m-2 px-7 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 shrink-0 disabled:opacity-40 bg-foreground text-background hover:opacity-80"
+          className="m-1.5 sm:m-2 px-4 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 shrink-0 disabled:opacity-40 bg-foreground text-background hover:opacity-80"
         >
           {isLoading ? (
             <>

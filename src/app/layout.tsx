@@ -40,10 +40,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" className="dark">
-      <body className={`${inter.variable} ${kufi.variable} font-sans antialiased`}>
-        {children}
-        <Toaster theme="dark" position="top-center" />
+    <html lang="en" dir="ltr" className="dark overflow-x-hidden">
+      <body className={`${inter.variable} ${kufi.variable} font-sans antialiased overflow-x-hidden bg-background text-foreground`}>
+        <div className="relative overflow-x-hidden w-full max-w-[100vw] min-h-screen">
+          {children}
+          <Toaster theme="dark" position="top-center" />
+        </div>
         <script
           dangerouslySetInnerHTML={{
             __html: `

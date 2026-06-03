@@ -218,9 +218,10 @@ export default function HomePage() {
     formats.forEach((fmt: any) => {
       if (fmt.hasVideo === false && fmt.hasAudio !== false) {
         if (!seen.has("audio")) { seen.add("audio"); out.push({ ...fmt, label: "Audio Only", sublabel: fmt.ext.toUpperCase(), type: "audio" }); }
-      } else if (fmt.hasVideo !== false && fmt.hasAudio !== false) {
+      } else if (fmt.hasVideo !== false) {
         const q = fmt.quality || "normal";
-        if (!seen.has(q)) { seen.add(q); out.push({ ...fmt, label: q, sublabel: fmt.ext.toUpperCase(), type: "video" }); }
+        const label = fmt.hasAudio === false ? `${q} (Muted)` : q;
+        if (!seen.has(label)) { seen.add(label); out.push({ ...fmt, label, sublabel: fmt.ext.toUpperCase(), type: "video" }); }
       }
     });
     out.sort((a, b) => a.type !== b.type ? (a.type === "video" ? -1 : 1) : parseInt(b.quality) - parseInt(a.quality));
@@ -235,12 +236,12 @@ export default function HomePage() {
         {/* ── HERO TEXT ── */}
         {store.step !== "info" && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-primary/10 blur-[100px] pointer-events-none" />
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-8">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] h-[300px] rounded-full bg-primary/10 blur-[100px] pointer-events-none" />
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               Free · No signup · No limits
             </div>
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6">
+            <h1 className="text-4xl sm:text-6xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-6">
               Download Any
               <span className="relative inline-block mx-3">
                 <span className="text-primary italic font-serif">Video</span>
@@ -250,7 +251,7 @@ export default function HomePage() {
               </span>
               <br />in Seconds
             </h1>
-            <p className="text-muted-foreground text-lg md:text-xl max-w-lg mx-auto mb-10 leading-relaxed">
+            <p className="text-muted-foreground text-sm sm:text-lg md:text-xl max-w-lg mx-auto mb-8 sm:mb-10 leading-relaxed px-4">
               Paste a link from YouTube, TikTok, Twitter, Instagram &amp; more — pick your quality and download instantly.
             </p>
           </div>
