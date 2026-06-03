@@ -413,6 +413,7 @@ export default function HomePage() {
                 <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
                 <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
                 <li><Link href="/dmca" className="hover:text-primary transition-colors">DMCA</Link></li>
+                <li><Link href="/developer" className="hover:text-primary transition-colors text-primary font-medium flex items-center gap-1.5"><svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg> Developer</Link></li>
               </ul>
             </div>
           </div>
