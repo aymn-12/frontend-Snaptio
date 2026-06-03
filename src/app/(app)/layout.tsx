@@ -65,10 +65,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <button onClick={() => document.documentElement.classList.toggle('dark')} className="p-2.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all flex items-center justify-center">
-              <Moon className="w-4 h-4 dark:hidden" />
-              <Sun className="w-4 h-4 hidden dark:block" />
+            <button onClick={() => document.documentElement.classList.toggle('dark')} className="p-2 sm:p-2.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all flex items-center justify-center">
+              <Moon className="w-4 h-4 sm:w-5 sm:h-5 dark:hidden" />
+              <Sun className="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" />
             </button>
+            
+            {user && (
+              <Link href="/history" className="p-2 sm:p-2.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all md:hidden flex items-center justify-center">
+                <History className="w-4 h-4 sm:w-5 sm:h-5" />
+              </Link>
+            )}
             
             {user ? (
               <button onClick={handleLogout} className="text-sm font-bold px-5 py-2.5 bg-destructive/10 text-destructive hover:bg-destructive hover:text-destructive-foreground rounded-full transition-all flex items-center gap-2">
