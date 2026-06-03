@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Arrow shaft -->
+  <path d="M50 8 C49 30, 50 50, 50 72" stroke="#F1D8B9" stroke-width="7" stroke-linecap="round"/>
+  <!-- Arrow wings -->
+  <path d="M22 42 L50 72 L78 42" stroke="#F1D8B9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom swoosh with the little left-side curl -->
+  <path d="M 20 88 C 10 84, 8 96, 18 94 C 40 90, 70 94, 90 88" stroke="#F1D8B9" stroke-width="5" stroke-linecap="round" />
+</svg>
