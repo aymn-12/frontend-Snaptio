@@ -28,7 +28,7 @@ export function UrlInput({ url, isLoading, error, onUrlChange, onPaste, onFetch,
           onPaste={onPaste}
           onKeyDown={(e) => e.key === "Enter" && onFetch(url)}
           placeholder="Paste video link here..."
-          className="flex-1 px-4 py-4 bg-transparent text-foreground placeholder:text-muted-foreground/50 outline-none focus:outline-none ring-0 border-0 shadow-none text-base"
+          className="flex-1 min-w-0 w-full px-3 sm:px-4 py-4 bg-transparent text-foreground placeholder:text-muted-foreground/50 outline-none focus:outline-none ring-0 border-0 shadow-none text-sm sm:text-base"
           dir="ltr"
           disabled={isLoading}
           autoFocus
