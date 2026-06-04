@@ -128,6 +128,7 @@ export default function HomePage() {
         const res = await api.post("/download/process-async", {
           url,
           formatId: fmt.formatId,
+          quality: fmt.type === "audio" ? "audio" : fmt.label,
           title: store.videoInfo?.title || "video"
         });
         if (res.data.status === "success") {
