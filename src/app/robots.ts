@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/'],
     },
-    sitemap: 'https://savio.com/sitemap.xml', // Replace with your actual domain later
+    sitemap: 'https://snaptio.com/sitemap.xml', // Replace with your actual domain later
   };
 }

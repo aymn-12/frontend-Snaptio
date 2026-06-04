@@ -419,7 +419,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 text-xs text-muted-foreground/60">
-            <p>© 2026 Viddly. All rights reserved.</p>
+            <p>© 2026 Snaptio. All rights reserved.</p>
             <p className="mt-2 md:mt-0">Built for lightning fast downloads.</p>
           </div>
         </div>

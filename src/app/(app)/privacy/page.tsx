@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Privacy Policy | Viddly",
-  description: "Privacy Policy for Viddly video downloader",
+  title: "Privacy Policy | Snaptio",
+  description: "Privacy Policy for Snaptio video downloader",
 };
 
 export default function PrivacyPage() {
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         
         <section>
           <h2 className="text-2xl font-bold text-foreground mb-4">1. Introduction</h2>
-          <p>Welcome to Viddly. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website.</p>
+          <p>Welcome to Snaptio. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website.</p>
         </section>
 
         <section>

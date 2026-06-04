@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Mail, Code2, Rocket, Shield, Sparkles } from "lucide-react";
 
 export const metadata = {
-  title: "Developer | Viddly",
-  description: "Official documentation of the developer behind Viddly.",
+  title: "Developer | Snaptio",
+  description: "Official documentation of the developer behind Snaptio.",
 };
 
 export default function DeveloperPage() {
@@ -60,7 +60,7 @@ export default function DeveloperPage() {
                   Full-Stack Software Engineer & Architect
                 </h2>
                 <p className="text-muted-foreground leading-relaxed text-base sm:text-lg mb-10 max-w-2xl font-medium">
-                  This page serves as the official documentation confirming that <strong className="text-foreground">Aymn</strong> is the sole architect, designer, and full-stack developer behind the <strong>Viddly</strong> platform. 
+                  This page serves as the official documentation confirming that <strong className="text-foreground">Aymn</strong> is the sole architect, designer, and full-stack developer behind the <strong>Snaptio</strong> platform. 
                   Built from the ground up utilizing cutting-edge technologies including Next.js, Node.js, and complex background processing architectures.
                 </p>
 
@@ -101,7 +101,7 @@ export default function DeveloperPage() {
           <div className="w-12 h-1 bg-white/5 rounded-full mb-2" />
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-primary" />
-            <span>Officially verified by the Viddly System • {new Date().getFullYear()}</span>
+            <span>Officially verified by the Snaptio System • {new Date().getFullYear()}</span>
           </div>
         </div>
       </div>

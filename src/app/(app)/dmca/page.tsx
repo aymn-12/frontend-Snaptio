@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "DMCA Policy | Viddly",
-  description: "Digital Millennium Copyright Act Policy for Viddly",
+  title: "DMCA Policy | Snaptio",
+  description: "Digital Millennium Copyright Act Policy for Snaptio",
 };
 
 export default function DMCAPage() {
@@ -13,8 +13,8 @@ export default function DMCAPage() {
         
         <section>
           <h2 className="text-2xl font-bold text-foreground mb-4">1. DMCA Notice</h2>
-          <p>Viddly respects the intellectual property rights of others. In accordance with the Digital Millennium Copyright Act (DMCA) and other applicable laws, we have adopted a policy of terminating, in appropriate circumstances and at our sole discretion, users who are deemed to be repeat infringers.</p>
-          <p className="mt-4">Please note that Viddly does not host any media files. We simply act as a proxy tool to allow users to download content that is publicly accessible on third-party platforms. However, if you believe that any material downloaded via our service infringes upon any copyright which you own or control, you may file a notification of such infringement with our Designated Agent.</p>
+          <p>Snaptio respects the intellectual property rights of others. In accordance with the Digital Millennium Copyright Act (DMCA) and other applicable laws, we have adopted a policy of terminating, in appropriate circumstances and at our sole discretion, users who are deemed to be repeat infringers.</p>
+          <p className="mt-4">Please note that Snaptio does not host any media files. We simply act as a proxy tool to allow users to download content that is publicly accessible on third-party platforms. However, if you believe that any material downloaded via our service infringes upon any copyright which you own or control, you may file a notification of such infringement with our Designated Agent.</p>
         </section>
 
         <section>

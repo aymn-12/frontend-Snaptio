@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://savio.com'; // Replace with actual domain
+  const baseUrl = 'https://snaptio.com'; // Replace with actual domain
   
   // Dynamic SEO routes we are going to build
   const platforms = ['youtube', 'tiktok', 'instagram', 'twitter', 'facebook'];

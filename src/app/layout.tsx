@@ -6,17 +6,17 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const kufi = Noto_Kufi_Arabic({ subsets: ["arabic"], variable: "--font-kufi" });
 
 export const metadata: Metadata = {
-  title: "Viddly | Download Any Video Instantly",
+  title: "Snaptio | Download Any Video Instantly",
   description: "Free and fast video downloader for YouTube, TikTok, Instagram, Twitter, and Facebook. Download HD videos without watermark instantly.",
   keywords: ["video downloader", "download youtube videos", "tiktok video downloader no watermark", "instagram reels download", "twitter video downloader", "free video download"],
   openGraph: {
-    title: "Viddly | Download Any Video Instantly",
+    title: "Snaptio | Download Any Video Instantly",
     description: "Fastest way to download YouTube, TikTok, Instagram, and Twitter videos for free.",
-    url: "https://savio.com",
-    siteName: "Viddly",
+    url: "https://snaptio.com",
+    siteName: "Snaptio",
     images: [
       {
-        url: "https://savio.com/og-image.jpg", // Placeholder
+        url: "https://snaptio.com/og-image.jpg", // Placeholder
         width: 1200,
         height: 630,
       },
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Viddly | Download Any Video Instantly",
+    title: "Snaptio | Download Any Video Instantly",
     description: "Fastest way to download YouTube, TikTok, Instagram, and Twitter videos for free.",
-    images: ["https://savio.com/og-image.jpg"],
+    images: ["https://snaptio.com/og-image.jpg"],
   },
 };
 

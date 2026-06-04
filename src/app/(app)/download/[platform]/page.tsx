@@ -6,29 +6,29 @@ export async function generateMetadata({ params }: { params: { platform: string 
   
   const seoData: Record<string, { title: string, description: string }> = {
     tiktok: {
-      title: "Download TikTok Videos Without Watermark | Viddly",
+      title: "Download TikTok Videos Without Watermark | Snaptio",
       description: "Fastest way to download TikTok videos without watermark for free in HD quality. No signup required.",
     },
     instagram: {
-      title: "Instagram Video & Reels Downloader | Viddly",
+      title: "Instagram Video & Reels Downloader | Snaptio",
       description: "Download Instagram Reels, Stories, and Videos anonymously in MP4 HD. Fast and secure.",
     },
     youtube: {
-      title: "YouTube Video Downloader 4K/1080p | Viddly",
+      title: "YouTube Video Downloader 4K/1080p | Snaptio",
       description: "Download YouTube videos and shorts in 1080p, 4K, or MP3. Fast, free, and no limits.",
     },
     twitter: {
-      title: "Twitter Video & GIF Downloader | Viddly",
+      title: "Twitter Video & GIF Downloader | Snaptio",
       description: "Save Twitter (X) videos and GIFs directly to your device. High quality MP4 downloads.",
     },
     facebook: {
-      title: "Facebook Video Downloader | Viddly",
+      title: "Facebook Video Downloader | Snaptio",
       description: "Download private and public Facebook videos easily in HD quality.",
     }
   };
 
   const data = seoData[p] || {
-    title: `Download ${p.charAt(0).toUpperCase() + p.slice(1)} Videos | Viddly`,
+    title: `Download ${p.charAt(0).toUpperCase() + p.slice(1)} Videos | Snaptio`,
     description: `Download videos from ${p} quickly and easily for free.`
   };
 
