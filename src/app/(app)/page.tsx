@@ -186,13 +186,26 @@ export default function HomePage() {
             clearInterval(interval);
             store.setTaskProgress(null);
             toast.success("Download ready!");
-            const downloadUrl = `${api.defaults.baseURL}/download/file-task/${store.taskProgress!.taskId}`;
-            const a = document.createElement("a");
-            a.href = downloadUrl;
-            a.style.display = "none";
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(() => document.body.removeChild(a), 100);
+            
+            if (task.isDirectUrl) {
+              // The backend gave us a direct URL (like Invidious), so we navigate to it directly
+              const a = document.createElement("a");
+              a.href = task.filePath;
+              a.target = "_blank"; // Invidious usually forces download or plays in browser
+              a.style.display = "none";
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(() => document.body.removeChild(a), 100);
+            } else {
+              // The backend downloaded the file to its temp folder, fetch it via file-task
+              const downloadUrl = `${api.defaults.baseURL}/download/file-task/${store.taskProgress!.taskId}`;
+              const a = document.createElement("a");
+              a.href = downloadUrl;
+              a.style.display = "none";
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(() => document.body.removeChild(a), 100);
+            }
           } else if (task.status === "error") {
             clearInterval(interval);
             store.setTaskProgress(null);
