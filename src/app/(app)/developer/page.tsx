@@ -60,7 +60,7 @@ export default function DeveloperPage() {
                   Full-Stack Software Engineer & Architect
                 </h2>
                 <p className="text-muted-foreground leading-relaxed text-base sm:text-lg mb-10 max-w-2xl font-medium">
-                  This page serves as the official documentation confirming that <strong className="text-foreground">Aymn</strong> is the sole architect, designer, and full-stack developer behind the <strong>Snaptio</strong> platform. 
+                  This page serves as the official documentation confirming that <strong className="text-foreground">Aymen</strong> is the sole architect, designer, and full-stack developer behind the <strong>Snaptio</strong> platform. 
                   Built from the ground up utilizing cutting-edge technologies including Next.js, Node.js, and complex background processing architectures.
                 </p>
 
