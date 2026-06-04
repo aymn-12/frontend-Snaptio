@@ -54,7 +54,7 @@ export default function DeveloperPage() {
                   Official Certification
                 </div>
                 <h1 className="text-5xl sm:text-7xl font-black mb-3 font-serif bg-gradient-to-br from-foreground via-foreground to-foreground/50 bg-clip-text text-transparent tracking-tight">
-                  Aymn
+                  Aymen
                 </h1>
                 <h2 className="text-xl sm:text-2xl text-primary font-bold mb-6 tracking-wide">
                   Full-Stack Software Engineer & Architect
