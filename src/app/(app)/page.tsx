@@ -11,9 +11,6 @@ import { UrlInput } from "@/components/downloader/UrlInput";
 import { VideoInfoCard } from "@/components/downloader/VideoInfo";
 import { FormatSelector } from "@/components/downloader/FormatSelector";
 
-const YouTubeIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
-);
 const TikTokIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.87a8.27 8.27 0 0 0 4.84 1.55V6.98a4.85 4.85 0 0 1-1.07-.29z" /></svg>
 );
@@ -28,7 +25,6 @@ const FacebookIcon = () => (
 );
 
 const PLATFORMS = [
-  { name: "YouTube",   Icon: YouTubeIcon,   color: "text-red-500"  },
   { name: "TikTok",   Icon: TikTokIcon,    color: "text-foreground" },
   { name: "Twitter",  Icon: TwitterIcon,   color: "text-sky-500"  },
   { name: "Instagram",Icon: InstagramIcon, color: "text-pink-500" },
@@ -278,7 +274,7 @@ export default function HomePage() {
               <br />in Seconds
             </h1>
             <p className="text-muted-foreground text-sm sm:text-lg md:text-xl max-w-lg mx-auto mb-8 sm:mb-10 leading-relaxed px-4">
-              Paste a link from YouTube, TikTok, Twitter, Instagram &amp; more — pick your quality and download instantly.
+              Paste a link from TikTok, Twitter, Instagram &amp; more — pick your quality and download instantly.
             </p>
           </div>
         )}
@@ -399,7 +395,7 @@ export default function HomePage() {
           <p className="text-muted-foreground mb-12 text-sm">Three simple steps to download any video</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
-              { step: "01", title: "Paste the Link", desc: "Copy any video URL from YouTube, TikTok, or any supported platform and paste it in the search bar.", icon: <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg> },
+              { step: "01", title: "Paste the Link", desc: "Copy any video URL from TikTok, Instagram, or any supported platform and paste it in the search bar.", icon: <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg> },
               { step: "02", title: "Choose Quality", desc: "Pick your preferred resolution — from 1080p down to 144p, or grab audio-only in M4A format.", icon: <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg> },
               { step: "03", title: "Instant Download", desc: "Your browser starts downloading immediately. If you have IDM installed, it will be captured automatically.", icon: <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg> },
             ].map((item) => (

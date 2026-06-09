@@ -13,10 +13,6 @@ export async function generateMetadata({ params }: { params: { platform: string 
       title: "Instagram Video & Reels Downloader | Snaptio",
       description: "Download Instagram Reels, Stories, and Videos anonymously in MP4 HD. Fast and secure.",
     },
-    youtube: {
-      title: "YouTube Video Downloader 4K/1080p | Snaptio",
-      description: "Download YouTube videos and shorts in 1080p, 4K, or MP3. Fast, free, and no limits.",
-    },
     twitter: {
       title: "Twitter Video & GIF Downloader | Snaptio",
       description: "Save Twitter (X) videos and GIFs directly to your device. High quality MP4 downloads.",
@@ -58,7 +54,6 @@ export default function PlatformDownloadPage({ params }: { params: { platform: s
             Download <span className="text-primary italic font-serif">{titleName}</span> Videos
             {p === 'tiktok' && " Without Watermark"}
             {p === 'instagram' && " Anonymously"}
-            {p === 'youtube' && " in 4K"}
           </h1>
           
           <p className="text-muted-foreground text-lg md:text-xl max-w-lg mx-auto mb-10 leading-relaxed">

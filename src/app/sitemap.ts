@@ -4,7 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://snaptio.com'; // Replace with actual domain
   
   // Dynamic SEO routes we are going to build
-  const platforms = ['youtube', 'tiktok', 'instagram', 'twitter', 'facebook'];
+  const platforms = ['tiktok', 'instagram', 'twitter', 'facebook'];
   
   const platformRoutes = platforms.map((platform) => ({
     url: `${baseUrl}/download/${platform}`,
