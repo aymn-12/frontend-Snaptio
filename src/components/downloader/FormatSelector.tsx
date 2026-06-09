@@ -20,9 +20,10 @@ interface Props {
   isNSFW: boolean;
   taskProgress: TaskProgress | null;
   onDownloadClick: (fmt: Format) => void;
+  onCancel?: () => void;
 }
 
-export function FormatSelector({ formats, isNSFW, taskProgress, onDownloadClick }: Props) {
+export function FormatSelector({ formats, isNSFW, taskProgress, onDownloadClick, onCancel }: Props) {
   if (taskProgress) {
     return (
       <div className="w-full flex flex-col p-6 rounded-3xl bg-gradient-to-b from-card to-background/50 border border-border shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(241,216,185,0.05)] relative overflow-hidden group">
@@ -73,6 +74,17 @@ export function FormatSelector({ formats, isNSFW, taskProgress, onDownloadClick 
             <div className="absolute inset-0 bg-white/20 w-full h-full animate-pulse rounded-full" />
           </div>
         </div>
+
+        {/* Cancel Button */}
+        {onCancel && taskProgress.status !== "done" && (
+          <div className="flex justify-center mt-4">
+            <button onClick={onCancel}
+              className="flex items-center gap-2 px-5 py-2 rounded-xl border border-red-500/30 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-200 text-sm font-bold shadow-sm hover:shadow-lg">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
+              Cancel Download
+            </button>
+          </div>
+        )}
       </div>
     );
   }

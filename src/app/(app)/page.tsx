@@ -114,6 +114,18 @@ export default function HomePage() {
     executeDownload(fmt);
   };
 
+  const handleCancel = async () => {
+    const taskId = store.taskProgress?.taskId;
+    if (!taskId) return;
+    try {
+      await api.post(`/download/cancel/${taskId}`);
+    } catch {
+      // Proceed with local cleanup even if server request fails
+    }
+    store.cancelDownload(taskId);
+    toast.info("Download cancelled");
+  };
+
   const executeDownload = async (fmt: any) => {
 
     api.post("/download/start", {
@@ -357,6 +369,7 @@ export default function HomePage() {
                   isNSFW={store.isNSFW}
                   taskProgress={store.taskProgress}
                   onDownloadClick={handleDownloadClick}
+                  onCancel={handleCancel}
                 />
               </div>
             </div>
