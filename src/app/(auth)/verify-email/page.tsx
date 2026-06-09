@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useRef, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import api from "@/lib/axios";
+import { useAuthStore } from "@/store/auth.store";
 
 function VerifyEmailForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const setAuth = useAuthStore((s) => s.setAuth);
   const email = searchParams.get("email") || "";
   
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -49,8 +51,11 @@ function VerifyEmailForm() {
     setLoading(true);
     setError("");
     try {
-      await api.post("/auth/verify", { email, code });
-      router.push("/");
+      const res = await api.post("/auth/verify-email", { email, otp: code });
+      if (res.data.success) {
+        setAuth(res.data.data);
+        router.push("/");
+      }
     } catch (err: any) {
       setError(err.response?.data?.message || "Invalid verification code");
     } finally {
@@ -61,10 +66,10 @@ function VerifyEmailForm() {
   const handleResend = async () => {
     if (timeLeft > 0) return;
     try {
-      await api.post("/auth/resend-verification", { email });
+      await api.post("/auth/resend-otp", { email });
       setTimeLeft(60);
       setError("");
-    } catch (err: any) {
+    } catch {
       setError("Failed to resend code");
     }
   };

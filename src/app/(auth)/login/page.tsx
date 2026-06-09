@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import api from "@/lib/axios";
+import { useAuthStore } from "@/store/auth.store";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const setAuth = useAuthStore((s) => s.setAuth);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -18,10 +22,14 @@ export default function LoginPage() {
     setError("");
     try {
       const res = await api.post("/auth/login", { email, password });
-      if (res.data.token) localStorage.setItem("token", res.data.token);
-      router.push("/");
+      if (res.data.success) {
+        setAuth(res.data.data);
+        const redirect = searchParams.get("redirect") || "/";
+        router.push(redirect);
+      }
     } catch (err: any) {
-      setError(err.response?.data?.message || "Invalid credentials");
+      const msg = err.response?.data?.message || "Invalid email or password";
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -52,7 +60,7 @@ export default function LoginPage() {
         <div>
           <div className="flex justify-between mb-1.5">
             <label className="block text-sm font-medium text-foreground">Password</label>
-            <Link href="#" className="text-xs text-primary hover:underline font-medium">Forgot password?</Link>
+            <Link href="/forgot-password" className="text-xs text-primary hover:underline font-medium">Forgot password?</Link>
           </div>
           <input
             type="password"
@@ -76,5 +84,13 @@ export default function LoginPage() {
         Don't have an account? <Link href="/register" className="text-primary hover:underline">Sign up</Link>
       </p>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }

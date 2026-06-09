@@ -1,42 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import api from "@/lib/axios";
-import { LogOut, History, Home, Moon, Sun, Info } from "lucide-react";
+import { useAuthStore } from "@/store/auth.store";
+import { LogOut, History, Home, Moon, Sun } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    api.get("/auth/me")
-      .then((res) => {
-        setUser(res.data.data);
-      })
-      .catch(() => {
-        // Optional: User not logged in
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+  const user = useAuthStore((s) => s.user);
+  const isHydrated = useAuthStore((s) => s.isHydrated);
+  const isVerifying = useAuthStore((s) => s.isVerifying);
+  const logout = useAuthStore((s) => s.logout);
 
   const handleLogout = async () => {
     try {
       await api.post("/auth/logout");
-      localStorage.removeItem("token");
-      router.push("/login");
-    } catch (err) {
-      console.error(err);
+    } catch {
+      // Proceed with local logout even if server fails
     }
+    logout();
+    router.push("/");
   };
 
-  if (loading) {
+  if (!isHydrated || isVerifying) {
     return (
       <div className="min-h-screen flex flex-col bg-background text-foreground relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none z-0 opacity-50" />

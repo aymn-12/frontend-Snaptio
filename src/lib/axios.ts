@@ -5,6 +5,7 @@ let refreshPromise: Promise<any> | null = null;
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1",
   withCredentials: true,
+  timeout: 30_000,
 });
 
 api.interceptors.request.use((config) => {
@@ -14,9 +15,6 @@ api.interceptors.request.use((config) => {
       .find((c) => c.startsWith("csrf-token="))
       ?.split("=")[1];
     if (csrf) config.headers["X-CSRF-Token"] = csrf;
-    
-    const token = localStorage.getItem("token");
-    if (token) config.headers["Authorization"] = `Bearer ${token}`;
   }
   return config;
 });
@@ -30,13 +28,10 @@ api.interceptors.response.use(
         if (!refreshPromise) {
           refreshPromise = api.post("/auth/refresh-token").finally(() => { refreshPromise = null; });
         }
-        const refreshRes = await refreshPromise;
-        if (refreshRes.data.token) {
-          localStorage.setItem("token", refreshRes.data.token);
-        }
+        await refreshPromise;
         return api(err.config);
       } catch {
-        // Let the components handle the 401 error
+        // Let components handle the 401
       }
     }
     return Promise.reject(err);

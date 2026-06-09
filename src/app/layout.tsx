@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Kufi_Arabic } from "next/font/google";
 import "./globals.css";
+import { Providers } from "@/lib/providers";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const kufi = Noto_Kufi_Arabic({ subsets: ["arabic"], variable: "--font-kufi" });
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "Snaptio",
     images: [
       {
-        url: "https://snaptio.com/og-image.jpg", // Placeholder
+        url: "https://snaptio.com/og-image.jpg",
         width: 1200,
         height: 630,
       },
@@ -32,8 +33,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { Toaster } from "sonner";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -43,8 +42,7 @@ export default function RootLayout({
     <html lang="en" dir="ltr" className="dark overflow-x-hidden">
       <body className={`${inter.variable} ${kufi.variable} font-sans antialiased overflow-x-hidden bg-background text-foreground`}>
         <div className="relative overflow-x-hidden w-full max-w-[100vw] min-h-screen">
-          {children}
-          <Toaster theme="dark" position="top-center" />
+          <Providers>{children}</Providers>
         </div>
         <script
           dangerouslySetInnerHTML={{
