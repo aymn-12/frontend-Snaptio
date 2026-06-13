@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import Link from "next/link";
 import api from "@/lib/axios";
 import { videoInfoCache } from "@/lib/videoInfoCache";
@@ -8,8 +8,9 @@ import { useDownloadStore } from "@/store/download.store";
 import { Logo } from "@/components/Logo";
 import { toast } from "sonner";
 import { UrlInput } from "@/components/downloader/UrlInput";
-import { VideoInfoCard } from "@/components/downloader/VideoInfo";
-import { FormatSelector } from "@/components/downloader/FormatSelector";
+
+const VideoInfoCard = lazy(() => import("@/components/downloader/VideoInfo").then(m => ({ default: m.VideoInfoCard })));
+const FormatSelector = lazy(() => import("@/components/downloader/FormatSelector").then(m => ({ default: m.FormatSelector })));
 
 const TikTokIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.87a8.27 8.27 0 0 0 4.84 1.55V6.98a4.85 4.85 0 0 1-1.07-.29z" /></svg>
@@ -183,7 +184,19 @@ export default function HomePage() {
   useEffect(() => {
     if (!store.taskProgress?.taskId) return;
 
-    const interval = setInterval(async () => {
+    let delay = 1000;
+    let attempts = 0;
+    const MAX_DELAY = 4000;
+    const MAX_ATTEMPTS = 300;
+
+    const poll = async () => {
+      if (attempts >= MAX_ATTEMPTS) {
+        store.setTaskProgress(null);
+        toast.error("Download timed out. Please try again.");
+        return;
+      }
+      attempts++;
+
       try {
         const res = await api.get(`/download/progress/${store.taskProgress!.taskId}`);
         if (res.data.status === "success") {
@@ -191,21 +204,18 @@ export default function HomePage() {
           store.setTaskProgress({ taskId: store.taskProgress!.taskId, ...task });
 
           if (task.status === "done") {
-            clearInterval(interval);
             store.setTaskProgress(null);
             toast.success("Download ready!");
-            
+
             if (task.isDirectUrl) {
-              // The backend gave us a direct URL (like Invidious), so we navigate to it directly
               const a = document.createElement("a");
               a.href = task.filePath;
-              a.target = "_blank"; // Invidious usually forces download or plays in browser
+              a.target = "_blank";
               a.style.display = "none";
               document.body.appendChild(a);
               a.click();
               setTimeout(() => document.body.removeChild(a), 100);
             } else {
-              // The backend downloaded the file to its temp folder, fetch it via file-task
               const downloadUrl = `${api.defaults.baseURL}/download/file-task/${store.taskProgress!.taskId}`;
               const a = document.createElement("a");
               a.href = downloadUrl;
@@ -214,18 +224,24 @@ export default function HomePage() {
               a.click();
               setTimeout(() => document.body.removeChild(a), 100);
             }
+            return;
           } else if (task.status === "error") {
-            clearInterval(interval);
             store.setTaskProgress(null);
             toast.error("Error processing video: " + task.error);
+            return;
           }
+
+          delay = Math.min(delay * 1.5, MAX_DELAY);
         }
       } catch (err) {
         console.error("Failed to poll progress", err);
       }
-    }, 1000);
 
-    return () => clearInterval(interval);
+      timeoutId = setTimeout(poll, delay);
+    };
+
+    let timeoutId = setTimeout(poll, delay);
+    return () => clearTimeout(timeoutId);
   }, [store.taskProgress?.taskId]);
 
   const formatDuration = (s: number) => {
@@ -347,26 +363,30 @@ export default function HomePage() {
 
       </div>
 
-      {/* ── VIDEO INFO CARD ── */}
+        {/* ── VIDEO INFO CARD ── */}
       {store.step === "info" && store.videoInfo && (
         <div className="w-full max-w-2xl mx-auto mb-24 animate-in fade-in slide-in-from-top-4 duration-300">
           <div className="bg-card rounded-3xl border border-border shadow-2xl overflow-hidden">
-            <VideoInfoCard
-              videoInfo={store.videoInfo}
-              isNSFW={store.isNSFW}
-              formatDuration={formatDuration}
-            />
+            <Suspense fallback={<div className="h-48 sm:h-64 md:h-80 bg-muted animate-pulse" />}>
+              <VideoInfoCard
+                videoInfo={store.videoInfo}
+                isNSFW={store.isNSFW}
+                formatDuration={formatDuration}
+              />
+            </Suspense>
             <div className="p-6">
               <h2 className="text-lg font-bold mb-5 line-clamp-2 leading-snug">{store.videoInfo.title}</h2>
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Select Quality</p>
               <div className="mb-6">
-                <FormatSelector
-                  formats={getFilteredFormats()}
-                  isNSFW={store.isNSFW}
-                  taskProgress={store.taskProgress}
-                  onDownloadClick={handleDownloadClick}
-                  onCancel={handleCancel}
-                />
+                <Suspense fallback={<div className="grid grid-cols-3 gap-2"><div className="h-20 bg-muted rounded-2xl animate-pulse" /><div className="h-20 bg-muted rounded-2xl animate-pulse" /></div>}>
+                  <FormatSelector
+                    formats={getFilteredFormats()}
+                    isNSFW={store.isNSFW}
+                    taskProgress={store.taskProgress}
+                    onDownloadClick={handleDownloadClick}
+                    onCancel={handleCancel}
+                  />
+                </Suspense>
               </div>
             </div>
           </div>

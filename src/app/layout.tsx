@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   },
 };
 
+const apiOrigin = new URL(process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1").origin;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,6 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="ltr" className="dark overflow-x-hidden">
+      <head>
+        <link rel="preconnect" href={apiOrigin} crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href={apiOrigin} />
+      </head>
       <body className={`${inter.variable} ${kufi.variable} font-sans antialiased overflow-x-hidden bg-background text-foreground`}>
         <div className="relative overflow-x-hidden w-full max-w-[100vw] min-h-screen">
           <Providers>{children}</Providers>

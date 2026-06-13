@@ -4,15 +4,13 @@ import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import api from "@/lib/axios";
 import { useAuthStore } from "@/store/auth.store";
-import { LogOut, History, Home, Moon, Sun } from "lucide-react";
+import { LogOut, History, Moon, Sun } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const user = useAuthStore((s) => s.user);
-  const isHydrated = useAuthStore((s) => s.isHydrated);
-  const isVerifying = useAuthStore((s) => s.isVerifying);
   const logout = useAuthStore((s) => s.logout);
 
   const handleLogout = async () => {
@@ -24,21 +22,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     logout();
     router.push("/");
   };
-
-  if (!isHydrated || isVerifying) {
-    return (
-      <div className="min-h-screen flex flex-col bg-background text-foreground relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern pointer-events-none z-0 opacity-50" />
-        <nav className="relative z-50 py-4 px-6 flex items-center justify-between border-b border-white/5">
-          <Logo />
-          <div className="flex items-center gap-4">
-            <div className="w-24 h-8 rounded-full bg-muted animate-pulse" />
-          </div>
-        </nav>
-        <main className="flex-1 flex flex-col relative z-10" />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground relative overflow-hidden">

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Mail, Code2, Rocket, Shield, Sparkles } from "lucide-react";
+import { Code2, Rocket, Shield } from "lucide-react";
 
 export const metadata = {
   title: "Developer | Snaptio",
@@ -34,11 +33,14 @@ export default function DeveloperPage() {
                 <div className="absolute inset-0 bg-primary/40 blur-3xl rounded-full scale-110 opacity-50 group-hover/avatar:opacity-100 transition-opacity duration-700" />
                 <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1.5 bg-gradient-to-tr from-primary via-primary/50 to-primary/10 relative z-10 shadow-2xl transition-transform duration-700 group-hover/avatar:scale-[1.02]">
                   <div className="w-full h-full rounded-full overflow-hidden relative bg-black border-4 border-background">
-                    <img 
-                      src="/image.png" 
-                      alt="Aymn - Lead Developer" 
-                      className="w-full h-full object-cover object-center"
-                    />
+                    <picture>
+                      <source srcSet="/image.webp" type="image/webp" />
+                      <img 
+                        src="/image.png" 
+                        alt="Aymn - Lead Developer" 
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </picture>
                   </div>
                 </div>
                 {/* Floating Badge */}

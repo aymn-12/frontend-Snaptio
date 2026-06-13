@@ -15,6 +15,7 @@ export function VideoInfoCard({ videoInfo, isNSFW, formatDuration }: Props) {
       <img
         src={`${api.defaults.baseURL}/download/thumbnail?url=${encodeURIComponent(videoInfo.thumbnail)}`}
         alt={videoInfo.title}
+        loading="lazy"
         className={`w-full h-full object-cover transition-all duration-500 ${isNSFW ? "blur-2xl grayscale" : ""}`}
       />
       {isNSFW && (

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useEffect } from "react";
 import api from "@/lib/axios";
 
 interface Props {
@@ -13,6 +14,12 @@ interface Props {
 }
 
 export function UrlInput({ url, isLoading, error, onUrlChange, onPaste, onFetch, onClear }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
   return (
     <div className="w-full max-w-2xl mx-auto mb-6">
       <div className={`relative flex items-center bg-card border-2 rounded-2xl shadow-xl transition-all duration-300 ${isLoading ? "border-primary/50" : "border-primary/40 hover:border-primary/60 focus-within:border-primary"}`}>
@@ -22,6 +29,7 @@ export function UrlInput({ url, isLoading, error, onUrlChange, onPaste, onFetch,
           </svg>
         </div>
         <input
+          ref={inputRef}
           type="text"
           value={url}
           onChange={(e) => onUrlChange(e.target.value)}
@@ -31,7 +39,6 @@ export function UrlInput({ url, isLoading, error, onUrlChange, onPaste, onFetch,
           className="flex-1 min-w-0 w-full px-3 sm:px-4 py-4 bg-transparent text-foreground placeholder:text-muted-foreground/50 outline-none focus:outline-none ring-0 border-0 shadow-none text-sm sm:text-base"
           dir="ltr"
           disabled={isLoading}
-          autoFocus
         />
         {url && !isLoading && (
           <button onClick={onClear} className="p-2 mr-1 text-muted-foreground hover:text-foreground transition-colors">
