@@ -157,27 +157,11 @@ export default function HomePage() {
         url: fmt.url,
         ext: fmt.ext,
         title: store.videoInfo?.title || "video",
-        requiresMerge: false,
+        requiresMerge: true, // Force the proxy to pipe the file
       }))));
       const proxyUrl = `${api.defaults.baseURL}/download/proxy?data=${payload}`;
-      try {
-        const res = await api.get(proxyUrl);
-        if (res.data?.redirect === true && res.data?.url) {
-          // Backend confirmed direct URL — trigger download without server bandwidth
-          const a = document.createElement("a");
-          a.href = res.data.url;
-          a.download = (store.videoInfo?.title || "video") + "." + fmt.ext;
-          a.style.display = "none";
-          document.body.appendChild(a);
-          a.click();
-          setTimeout(() => document.body.removeChild(a), 100);
-        } else {
-          // Fallback: navigate to proxy stream
-          window.location.href = proxyUrl;
-        }
-      } catch {
-        window.location.href = proxyUrl;
-      }
+      // Directly navigate to the proxy to trigger the browser download dialog
+      window.location.href = proxyUrl;
     }
   };
 
