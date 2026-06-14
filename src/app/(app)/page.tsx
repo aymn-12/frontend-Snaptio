@@ -259,7 +259,7 @@ export default function HomePage() {
         {/* Left Skyscraper Ad */}
         <div className="hidden xl:flex flex-col pt-32 w-[160px] flex-shrink-0">
           <div className="sticky top-32">
-            <AdSlot width="160" height="600" />
+            <AdSlot width="160" height="600" adKey="3d845eea6e9e360e7e680dd6fcbf7598" />
           </div>
         </div>
 
@@ -430,7 +430,7 @@ export default function HomePage() {
       {/* Right Skyscraper Ad */}
       <div className="hidden xl:flex flex-col pt-32 w-[160px] flex-shrink-0">
         <div className="sticky top-32">
-          <AdSlot width="160" height="600" />
+          <AdSlot width="160" height="600" adKey="3d845eea6e9e360e7e680dd6fcbf7598" />
         </div>
       </div>
       
