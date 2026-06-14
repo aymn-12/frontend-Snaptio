@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Noto_Kufi_Arabic } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/lib/providers";
@@ -102,6 +103,12 @@ export default function RootLayout({
               }
             `,
           }}
+        />
+        
+        {/* Adsterra Social Bar */}
+        <Script
+          strategy="afterInteractive"
+          src="//pl29746494.effectivecpmnetwork.com/38/c3/3b/38c33b24924cf1f750a9aad3adce331a.js"
         />
       </body>
     </html>
