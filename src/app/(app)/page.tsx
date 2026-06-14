@@ -124,6 +124,10 @@ export default function HomePage() {
   };
 
   const executeDownload = async (fmt: any) => {
+    // 🔥 Trigger Adsterra Smartlink (Pop-under) on user click
+    try {
+      window.open("https://www.effectivecpmnetwork.com/akfr848ix?key=662d55e36842dce1cb59babb5e15b4e4", "_blank");
+    } catch (e) {}
 
     api.post("/download/start", {
       url, format: fmt.ext, quality: fmt.quality, fileSize: fmt.filesize,
