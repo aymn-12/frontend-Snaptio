@@ -78,7 +78,7 @@ export function FormatSelector({ formats, isNSFW, taskProgress, onDownloadClick,
 
         {/* Ad Slot directly inside the processing state! High CTR */}
         <div className="flex justify-center mt-6">
-          <AdSlot width="300" height="250" />
+          <AdSlot width="300" height="250" adKey="b6b383abc48d3bad9f8cd9255b5ff0b7" />
         </div>
 
         {/* Cancel Button */}

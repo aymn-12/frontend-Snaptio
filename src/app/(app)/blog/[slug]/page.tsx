@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Post Not Found" };
 
   return {
-    title: \`\${post.title} | Snaptio Blog\`,
+    title: `${post.title} | Snaptio Blog`,
     description: post.description,
     openGraph: {
       title: post.title,
