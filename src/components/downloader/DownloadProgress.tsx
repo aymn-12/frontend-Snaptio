@@ -21,7 +21,7 @@ export function DownloadProgress({ countdown }: Props) {
           {countdown}
         </div>
 
-        <AdSlot width="300" height="250" />
+        <AdSlot width="300" height="250" adKey="b6b383abc48d3bad9f8cd9255b5ff0b7" />
 
         <div className="mt-6 text-xs text-muted-foreground/50">
           Advertisement supports our free service.
