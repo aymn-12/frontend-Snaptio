@@ -1,6 +1,17 @@
 "use client";
 
-export function AdSlot({ width = "300", height = "250" }: { width?: string, height?: string }) {
+export function AdSlot({ width = "300", height = "250", adKey }: { width?: string, height?: string, adKey?: string }) {
+  if (!adKey) {
+    return (
+      <div 
+        className="flex items-center justify-center bg-muted/30 border border-dashed border-muted-foreground/30 rounded-xl my-4 text-muted-foreground/50 text-xs font-mono"
+        style={{ width: `${width}px`, height: `${height}px`, minHeight: height }}
+      >
+        [Ad Slot: {width} x {height}]
+      </div>
+    );
+  }
+
   const adHtml = `
     <!DOCTYPE html>
     <html>
@@ -10,14 +21,14 @@ export function AdSlot({ width = "300", height = "250" }: { width?: string, heig
       <body>
         <script type="text/javascript">
           atOptions = {
-            'key' : 'b6b383abc48d3bad9f8cd9255b5ff0b7',
+            'key' : '${adKey}',
             'format' : 'iframe',
-            'height' : 250,
-            'width' : 300,
+            'height' : ${height},
+            'width' : ${width},
             'params' : {}
           };
         </script>
-        <script type="text/javascript" src="https://www.highperformanceformat.com/b6b383abc48d3bad9f8cd9255b5ff0b7/invoke.js"></script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/${adKey}/invoke.js"></script>
       </body>
     </html>
   `;

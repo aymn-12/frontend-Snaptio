@@ -7,6 +7,7 @@ import { videoInfoCache } from "@/lib/videoInfoCache";
 import { useDownloadStore } from "@/store/download.store";
 import { Logo } from "@/components/Logo";
 import { toast } from "sonner";
+import { AdSlot } from "@/components/AdSlot";
 import { UrlInput } from "@/components/downloader/UrlInput";
 
 const VideoInfoCard = lazy(() => import("@/components/downloader/VideoInfo").then(m => ({ default: m.VideoInfoCard })));
@@ -252,8 +253,17 @@ export default function HomePage() {
 
   return (
     <div className="w-full flex flex-col items-center justify-start min-h-screen pt-12 md:pt-24 px-4 pb-20">
+      
+      <div className="w-full max-w-[1400px] flex justify-center gap-4 lg:gap-8">
+        
+        {/* Left Skyscraper Ad */}
+        <div className="hidden xl:flex flex-col pt-32 w-[160px] flex-shrink-0">
+          <div className="sticky top-32">
+            <AdSlot width="160" height="600" />
+          </div>
+        </div>
 
-      <div className="w-full max-w-4xl flex flex-col items-center text-center">
+        <div className="w-full max-w-4xl flex flex-col items-center text-center flex-1">
 
         {/* ── HERO TEXT ── */}
         {store.step !== "info" && (
