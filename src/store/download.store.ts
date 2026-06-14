@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { ReactNode } from "react";
 
 export interface VideoInfo {
   title: string;
@@ -19,14 +20,14 @@ export interface TaskProgress {
 interface DownloadState {
   step: "idle" | "loading-info" | "info" | "error";
   videoInfo: VideoInfo | null;
-  error: string | null;
+  error: ReactNode | string | null;
   isNSFW: boolean;
   taskProgress: TaskProgress | null;
   cancelTaskId: string | null;
 
   setStep: (step: DownloadState["step"]) => void;
   setVideoInfo: (info: VideoInfo | null) => void;
-  setError: (error: string) => void;
+  setError: (error: ReactNode | string) => void;
   setIsNSFW: (isNSFW: boolean) => void;
   setTaskProgress: (progress: TaskProgress | null) => void;
   cancelDownload: (taskId: string) => void;
