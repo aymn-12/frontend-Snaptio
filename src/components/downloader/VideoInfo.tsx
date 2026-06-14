@@ -13,10 +13,13 @@ export function VideoInfoCard({ videoInfo, isNSFW, formatDuration }: Props) {
   return (
     <div className="w-full h-48 sm:h-64 md:h-80 relative overflow-hidden group bg-muted">
       <img
-        key={videoInfo.thumbnail}
-        src={`${api.defaults.baseURL}/download/thumbnail?url=${encodeURIComponent(videoInfo.thumbnail)}`}
+        key={`${videoInfo.platform}-${videoInfo.title}`}
+        src={`${api.defaults.baseURL}/download/thumbnail?url=${encodeURIComponent(videoInfo.thumbnail || "")}`}
         alt={videoInfo.title}
         loading="lazy"
+        onError={(e) => {
+          e.currentTarget.style.display = 'none';
+        }}
         className={`w-full h-full object-cover transition-all duration-500 ${isNSFW ? "blur-2xl grayscale" : ""}`}
       />
       {isNSFW && (
