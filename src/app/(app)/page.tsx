@@ -136,6 +136,36 @@ export default function HomePage() {
     toast.info("Download cancelled");
   };
 
+  const downloadToDevice = async (videoUrl: string, title: string) => {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    
+    if (isIOS && navigator.share && navigator.canShare) {
+      const loadingId = toast.loading("Preparing video for Gallery... Please wait.");
+      try {
+        const response = await fetch(videoUrl);
+        if (!response.ok) throw new Error("Network error");
+        const blob = await response.blob();
+        const file = new File([blob], `${title.replace(/[^a-zA-Z0-9]/g, '_')}.mp4`, { type: 'video/mp4' });
+        
+        if (navigator.canShare({ files: [file] })) {
+          toast.dismiss(loadingId);
+          await navigator.share({
+            files: [file],
+            title: title,
+          });
+          return;
+        }
+      } catch (e) {
+        console.error("Web Share failed, falling back to standard download", e);
+      } finally {
+        toast.dismiss(loadingId);
+      }
+    }
+    
+    // Fallback or non-iOS
+    window.location.href = videoUrl;
+  };
+
   const executeDownload = async (fmt: any) => {
 
     api.post("/download/start", {
@@ -173,8 +203,7 @@ export default function HomePage() {
         requiresMerge: true, // Force the proxy to pipe the file
       }))));
       const proxyUrl = `${api.defaults.baseURL}/download/proxy?data=${payload}`;
-      // Directly navigate to the proxy to trigger the browser download dialog
-      window.location.href = proxyUrl;
+      downloadToDevice(proxyUrl, store.videoInfo?.title || "Snaptio_Video");
     }
   };
 
@@ -206,17 +235,16 @@ export default function HomePage() {
 
             if (task.isDirectUrl) {
               // Force direct URLs through proxy to get Content-Disposition: attachment
-              // This prevents mobile browsers (iOS/Android) from just playing the video
               const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
                 url: task.filePath,
                 ext: "mp4",
                 title: store.videoInfo?.title || "Snaptio_Video",
                 requiresMerge: true // forces the proxy to pipe as attachment
               }))));
-              window.location.href = `${api.defaults.baseURL}/download/proxy?data=${payload}`;
+              downloadToDevice(`${api.defaults.baseURL}/download/proxy?data=${payload}`, store.videoInfo?.title || "Snaptio_Video");
             } else {
               // Backend task files should already have Content-Disposition: attachment
-              window.location.href = `${api.defaults.baseURL}/download/file-task/${store.taskProgress!.taskId}`;
+              downloadToDevice(`${api.defaults.baseURL}/download/file-task/${store.taskProgress!.taskId}`, store.videoInfo?.title || "Snaptio_Video");
             }
             return;
           } else if (task.status === "error") {
