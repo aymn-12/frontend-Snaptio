@@ -1,6 +1,7 @@
 "use client";
 
 import type { VideoInfo, TaskProgress } from "@/store/download.store";
+import { AdSlot } from "@/components/AdSlot";
 
 interface Format {
   url?: string;
@@ -73,6 +74,11 @@ export function FormatSelector({ formats, isNSFW, taskProgress, onDownloadClick,
           >
             <div className="absolute inset-0 bg-white/20 w-full h-full animate-pulse rounded-full" />
           </div>
+        </div>
+
+        {/* Ad Slot directly inside the processing state! High CTR */}
+        <div className="flex justify-center mt-6">
+          <AdSlot width="300" height="250" />
         </div>
 
         {/* Cancel Button */}
