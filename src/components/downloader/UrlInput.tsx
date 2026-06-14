@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, ReactNode } from "react";
 import api from "@/lib/axios";
 
 interface Props {
   url: string;
   isLoading: boolean;
-  error: string | null;
+  error: ReactNode | string | null;
   onUrlChange: (url: string) => void;
   onPaste: (e: React.ClipboardEvent) => void;
   onFetch: (url: string) => void;
