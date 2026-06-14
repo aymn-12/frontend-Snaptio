@@ -355,8 +355,6 @@ export default function HomePage() {
           </div>
         )}
 
-      </div>
-
         {/* ── VIDEO INFO CARD ── */}
       {store.step === "info" && store.videoInfo && (
         <div className="w-full max-w-2xl mx-auto mb-24 animate-in fade-in slide-in-from-top-4 duration-300">
