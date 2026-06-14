@@ -72,6 +72,13 @@ export default function HomePage() {
     store.setError("");
     store.setVideoInfo(null);
 
+    // Block YouTube specifically for now
+    const urlLower = videoUrl.toLowerCase();
+    if (urlLower.includes("youtube.com") || urlLower.includes("youtu.be")) {
+      store.setError("YouTube downloads are currently unsupported. We are working hard to bring this feature to you soon!");
+      return;
+    }
+
     // ── 1. Check frontend in-memory cache first ──────────────
     const clientCached = videoInfoCache.get(videoUrl);
     if (clientCached) {
