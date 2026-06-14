@@ -205,21 +205,18 @@ export default function HomePage() {
             toast.success("Download ready!");
 
             if (task.isDirectUrl) {
-              const a = document.createElement("a");
-              a.href = task.filePath;
-              a.target = "_blank";
-              a.style.display = "none";
-              document.body.appendChild(a);
-              a.click();
-              setTimeout(() => document.body.removeChild(a), 100);
+              // Force direct URLs through proxy to get Content-Disposition: attachment
+              // This prevents mobile browsers (iOS/Android) from just playing the video
+              const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+                url: task.filePath,
+                ext: "mp4",
+                title: store.videoInfo?.title || "Snaptio_Video",
+                requiresMerge: true // forces the proxy to pipe as attachment
+              }))));
+              window.location.href = `${api.defaults.baseURL}/download/proxy?data=${payload}`;
             } else {
-              const downloadUrl = `${api.defaults.baseURL}/download/file-task/${store.taskProgress!.taskId}`;
-              const a = document.createElement("a");
-              a.href = downloadUrl;
-              a.style.display = "none";
-              document.body.appendChild(a);
-              a.click();
-              setTimeout(() => document.body.removeChild(a), 100);
+              // Backend task files should already have Content-Disposition: attachment
+              window.location.href = `${api.defaults.baseURL}/download/file-task/${store.taskProgress!.taskId}`;
             }
             return;
           } else if (task.status === "error") {
