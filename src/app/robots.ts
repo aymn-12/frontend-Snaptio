@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/admin/'],
+      disallow: ['/api/', '/_next/'],
     },
-    sitemap: 'https://snaptio.com/sitemap.xml', // Replace with your actual domain later
+    sitemap: 'https://snaptio.vercel.app/sitemap.xml',
   };
 }

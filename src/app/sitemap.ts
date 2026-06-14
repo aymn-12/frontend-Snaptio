@@ -1,31 +1,30 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://snaptio.com'; // Replace with actual domain
-  
-  // Dynamic SEO routes we are going to build
-  const platforms = ['tiktok', 'instagram', 'twitter', 'facebook'];
-  
-  const platformRoutes = platforms.map((platform) => ({
-    url: `${baseUrl}/download/${platform}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }));
-
   return [
     {
-      url: baseUrl,
+      url: 'https://snaptio.vercel.app',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
     },
     {
-      url: `${baseUrl}/history`,
+      url: 'https://snaptio.vercel.app/terms',
       lastModified: new Date(),
-      changeFrequency: 'weekly',
+      changeFrequency: 'monthly',
       priority: 0.5,
     },
-    ...platformRoutes,
+    {
+      url: 'https://snaptio.vercel.app/privacy',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: 'https://snaptio.vercel.app/dmca',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
   ];
 }
