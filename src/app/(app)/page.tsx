@@ -70,6 +70,7 @@ export default function HomePage() {
   const fetchInfo = async (videoUrl: string) => {
     if (!videoUrl.trim()) return;
     store.setError("");
+    store.setVideoInfo(null);
 
     // ── 1. Check frontend in-memory cache first ──────────────
     const clientCached = videoInfoCache.get(videoUrl);

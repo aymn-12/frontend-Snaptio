@@ -13,6 +13,7 @@ export function VideoInfoCard({ videoInfo, isNSFW, formatDuration }: Props) {
   return (
     <div className="w-full h-48 sm:h-64 md:h-80 relative overflow-hidden group bg-muted">
       <img
+        key={videoInfo.thumbnail}
         src={`${api.defaults.baseURL}/download/thumbnail?url=${encodeURIComponent(videoInfo.thumbnail)}`}
         alt={videoInfo.title}
         loading="lazy"
