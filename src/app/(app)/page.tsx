@@ -424,8 +424,21 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Close the center flex-1 column */}
+      </div>
+
+      {/* Right Skyscraper Ad */}
+      <div className="hidden xl:flex flex-col pt-32 w-[160px] flex-shrink-0">
+        <div className="sticky top-32">
+          <AdSlot width="160" height="600" />
+        </div>
+      </div>
+      
+      {/* Close the flex row container */}
+      </div>
+
       {/* ── FOOTER ── */}
-      <footer className="relative border-t border-white/5 bg-background pt-16 pb-8 overflow-hidden mt-auto">
+      <footer className="relative border-t border-white/5 bg-background pt-16 pb-8 overflow-hidden mt-auto w-full">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none z-0 opacity-20" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-primary/20 blur-[100px] rounded-full pointer-events-none" />
         <div className="container max-w-6xl mx-auto px-4 relative z-10">
