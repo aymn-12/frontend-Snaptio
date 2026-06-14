@@ -9,7 +9,6 @@ import { Logo } from "@/components/Logo";
 import { toast } from "sonner";
 import { AdSlot } from "@/components/AdSlot";
 import { UrlInput } from "@/components/downloader/UrlInput";
-import { Home, Globe, History, Music, BookOpen, Info, MessageSquare, Shield, FileText, AlertTriangle, Code, Globe2, Mail, Phone, MapPin } from "lucide-react";
 
 const VideoInfoCard = lazy(() => import("@/components/downloader/VideoInfo").then(m => ({ default: m.VideoInfoCard })));
 const FormatSelector = lazy(() => import("@/components/downloader/FormatSelector").then(m => ({ default: m.FormatSelector })));
@@ -438,94 +437,39 @@ export default function HomePage() {
       </div>
 
       {/* ── FOOTER ── */}
-      <footer className="relative mt-auto w-full pt-16 pb-6 overflow-hidden">
-        {/* Background Gradient matching the FinTech image */}
-        <div className="absolute inset-0 bg-[#250d4a] bg-gradient-to-br from-[#200b45] via-[#1a083a] to-[#12052b] pointer-events-none z-0" />
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-50" />
-        
-        <div className="container max-w-7xl mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-8 mb-16 pt-8">
-            
-            {/* Brand Section */}
-            <div className="md:col-span-12 lg:col-span-4 space-y-6 lg:pr-8">
-              <Logo className="mb-6 scale-110 origin-left brightness-200" />
-              <p className="text-[#a19bb0] leading-relaxed text-sm">
-                Empowering users worldwide with cutting-edge media downloading technology. Build your offline library with our comprehensive platform.
+      <footer className="relative border-t border-white/5 bg-background pt-16 pb-8 overflow-hidden mt-auto w-full">
+        <div className="absolute inset-0 bg-grid-pattern pointer-events-none z-0 opacity-20" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-primary/20 blur-[100px] rounded-full pointer-events-none" />
+        <div className="container max-w-6xl mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div className="md:col-span-2 space-y-4">
+              <Logo className="mb-2" />
+              <p className="text-muted-foreground max-w-sm">
+                The ultimate tool to download videos from any platform instantly. Fast, secure, and completely free.
               </p>
-              
-              <div className="space-y-4 pt-4">
-                <a href="mailto:hello@snaptio.com" className="flex items-center gap-3 text-[#a19bb0] hover:text-white transition-colors text-sm group">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  hello@snaptio.com
-                </a>
-                <a href="#" className="flex items-center gap-3 text-[#a19bb0] hover:text-white transition-colors text-sm group">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  1-800-SNAPTIO
-                </a>
-                <div className="flex items-center gap-3 text-[#a19bb0] text-sm group">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  San Francisco, CA
-                </div>
-              </div>
             </div>
-
-            {/* Products Links */}
-            <div className="md:col-span-4 lg:col-span-2 lg:col-start-6">
-              <h4 className="font-bold mb-6 text-white text-[15px] border-b border-white/10 pb-3 inline-block">Products</h4>
-              <ul className="space-y-4">
-                <li><Link href="/" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><Home className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Video Downloader</Link></li>
-                <li><Link href="/" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><Music className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Audio Extractor</Link></li>
-                <li><Link href="/history" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><History className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Download History</Link></li>
-                <li><Link href="/developer" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><Code className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Developer API</Link></li>
+            <div>
+              <h4 className="font-semibold mb-4 text-foreground">Resources</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
+                <li><Link href="/blog" className="hover:text-primary transition-colors">Blog & Guides</Link></li>
+                <li><Link href="/history" className="hover:text-primary transition-colors">History</Link></li>
+                <li><Link href="/login" className="hover:text-primary transition-colors">Login / Register</Link></li>
               </ul>
             </div>
-
-            {/* Company Links */}
-            <div className="md:col-span-4 lg:col-span-2">
-              <h4 className="font-bold mb-6 text-white text-[15px] border-b border-white/10 pb-3 inline-block">Company</h4>
-              <ul className="space-y-4">
-                <li><Link href="/blog" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><BookOpen className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Blog & Guides</Link></li>
-                <li><Link href="#" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><Info className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> About Us</Link></li>
-                <li><Link href="#" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><MessageSquare className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Contact Support</Link></li>
-                <li><Link href="#" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><Globe className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Supported Sites</Link></li>
+            <div>
+              <h4 className="font-semibold mb-4 text-foreground">Legal</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
+                <li><Link href="/dmca" className="hover:text-primary transition-colors">DMCA</Link></li>
+                <li><Link href="/developer" className="hover:text-primary transition-colors text-primary font-medium flex items-center gap-1.5"><svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg> Developer</Link></li>
               </ul>
             </div>
-
-            {/* Legal Links */}
-            <div className="md:col-span-4 lg:col-span-2">
-              <h4 className="font-bold mb-6 text-white text-[15px] border-b border-white/10 pb-3 inline-block">Legal</h4>
-              <ul className="space-y-4">
-                <li><Link href="/privacy" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><Shield className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Privacy Policy</Link></li>
-                <li><Link href="/terms" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><FileText className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> Terms of Service</Link></li>
-                <li><Link href="/dmca" className="text-[#a19bb0] hover:text-white transition-all flex items-center gap-2.5 text-sm group"><AlertTriangle className="w-4 h-4 text-[#8a7f9e] group-hover:text-primary transition-colors" /> DMCA</Link></li>
-              </ul>
-            </div>
-
           </div>
-
-          {/* Bottom Bar Glass Pill */}
-          <div className="bg-white/[0.03] backdrop-blur-md border border-white/[0.05] rounded-2xl p-4 sm:px-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-xs text-[#a19bb0]">
-            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
-              <p>© 2026 Snaptio Platform. All rights reserved.</p>
-            </div>
-            
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-              <Link href="/dmca" className="hover:text-white transition-colors">DMCA</Link>
-              <Link href="/developer" className="hover:text-white transition-colors">API</Link>
-            </div>
-
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors">
-              <Globe2 className="w-4 h-4" />
-              English (US)
-            </button>
+          <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 text-xs text-muted-foreground/60">
+            <p>© 2026 Snaptio. All rights reserved.</p>
+            <p className="mt-2 md:mt-0">Built for lightning fast downloads.</p>
           </div>
         </div>
       </footer>
