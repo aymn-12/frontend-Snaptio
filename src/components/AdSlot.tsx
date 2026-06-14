@@ -30,7 +30,7 @@ export function AdSlot({ width = "300", height = "250" }: { width?: string, heig
         height={height}
         frameBorder="0"
         scrolling="no"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         className="max-w-full"
         style={{ width: `${width}px`, height: `${height}px` }}
       />
