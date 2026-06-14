@@ -451,6 +451,7 @@ export default function HomePage() {
               <h4 className="font-semibold mb-4 text-foreground">Resources</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
+                <li><Link href="/blog" className="hover:text-primary transition-colors">Blog & Guides</Link></li>
                 <li><Link href="/history" className="hover:text-primary transition-colors">History</Link></li>
                 <li><Link href="/login" className="hover:text-primary transition-colors">Login / Register</Link></li>
               </ul>
