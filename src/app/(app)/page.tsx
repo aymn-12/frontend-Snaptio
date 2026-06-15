@@ -197,7 +197,7 @@ export default function HomePage() {
           });
         }
       } catch (err) {
-        toast.error("Failed to start processing on server.");
+        toast.error("Could not start download. Please try again.");
       }
     } else {
       const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
@@ -253,7 +253,8 @@ export default function HomePage() {
             return;
           } else if (task.status === "error") {
             store.setTaskProgress(null);
-            toast.error("Error processing video: " + task.error);
+            // Hide raw yt-dlp backend errors and show a friendly message
+            toast.error("Failed to process this video. It may be restricted or unavailable.");
             return;
           }
 
