@@ -198,6 +198,7 @@ export default function HomePage() {
     } catch (err) {
       toast.error("Could not start download. Please try again.");
     }
+  };
 
   useEffect(() => {
     if (!store.taskProgress?.taskId) return;
