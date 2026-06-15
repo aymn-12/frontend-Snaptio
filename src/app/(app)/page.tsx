@@ -178,38 +178,26 @@ export default function HomePage() {
       platform: store.videoInfo?.platform, duration: store.videoInfo?.duration,
     }).catch(() => {});
 
-    if (fmt.requiresMerge) {
-      toast.info("Preparing your high-quality video...");
-      try {
-        const res = await api.post("/download/process-async", {
-          url,
-          formatId: fmt.formatId,
-          quality: fmt.type === "audio" ? "audio" : fmt.label,
-          title: store.videoInfo?.title || "video"
+    toast.info("Preparing your high-quality video...");
+    try {
+      const res = await api.post("/download/process-async", {
+        url,
+        formatId: fmt.formatId,
+        quality: fmt.type === "audio" ? "audio" : fmt.label,
+        title: store.videoInfo?.title || "video"
+      });
+      if (res.data.status === "success") {
+        store.setTaskProgress({
+          taskId: res.data.taskId,
+          status: "preparing",
+          percent: 0,
+          speed: "",
+          eta: ""
         });
-        if (res.data.status === "success") {
-          store.setTaskProgress({
-            taskId: res.data.taskId,
-            status: "preparing",
-            percent: 0,
-            speed: "",
-            eta: ""
-          });
-        }
-      } catch (err) {
-        toast.error("Could not start download. Please try again.");
       }
-    } else {
-      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
-        url: fmt.url,
-        ext: fmt.ext,
-        title: store.videoInfo?.title || "video",
-        requiresMerge: true, // Force the proxy to pipe the file
-      }))));
-      const proxyUrl = `${api.defaults.baseURL}/download/proxy?data=${payload}`;
-      downloadToDevice(proxyUrl, store.videoInfo?.title || "Snaptio_Video");
+    } catch (err) {
+      toast.error("Could not start download. Please try again.");
     }
-  };
 
   useEffect(() => {
     if (!store.taskProgress?.taskId) return;
