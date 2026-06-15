@@ -114,7 +114,11 @@ export default function HomePage() {
           formats: []
         });
       } else {
-        store.setError(backendMsg || networkMsg || "Could not fetch video info. Please check the link and try again.");
+        let displayError = backendMsg || networkMsg || "Could not fetch video info. Please check the link and try again.";
+        if (errorStr.includes("timeout")) {
+          displayError = "Connection timed out. Please check the link and try again.";
+        }
+        store.setError(displayError);
       }
     }
   };
