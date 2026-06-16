@@ -71,6 +71,12 @@ export default function HomePage() {
     if (!videoUrl.trim()) return;
     store.setError("");
     store.setVideoInfo(null);
+    // ── 0. Temporarily disable YouTube ───────────────────────
+    if (videoUrl.toLowerCase().includes("youtube.com") || videoUrl.toLowerCase().includes("youtu.be")) {
+      store.setError("YouTube downloads are temporarily disabled due to server restrictions.");
+      store.setStep("idle");
+      return;
+    }
 
     // ── 1. Check frontend in-memory cache first ──────────────
     const clientCached = videoInfoCache.get(videoUrl);
