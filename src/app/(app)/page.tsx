@@ -81,6 +81,34 @@ export default function HomePage() {
       store.setStep("idle");
       return;
     }
+    // ── 0.5. Shabakaty Intranet Bypass ────────────────────────
+    // Since Render servers are outside Iraq, they can't access Shabakaty.
+    // We bypass the backend entirely and pass the link directly to the user's browser.
+    if (videoUrl.toLowerCase().includes("shabakaty.com") && videoUrl.toLowerCase().includes(".mp4")) {
+      const fakeData = {
+        title: "Shabakaty Video",
+        thumbnail: "https://via.placeholder.com/640x360.png/222222/FFFFFF?text=Shabakaty+Video",
+        duration: 0,
+        platform: "shabakaty",
+        uploader: "EarthLink Network",
+        _via_invidious: false,
+        formats: [
+          {
+            formatId: "direct",
+            ext: "mp4",
+            quality: "Original",
+            filesize: 0,
+            hasVideo: true,
+            hasAudio: true,
+            url: videoUrl,
+            requiresMerge: false
+          }
+        ]
+      };
+      videoInfoCache.set(videoUrl, fakeData);
+      store.setVideoInfo(fakeData);
+      return;
+    }
 
     // ── 1. Check frontend in-memory cache first ──────────────
     const clientCached = videoInfoCache.get(videoUrl);
