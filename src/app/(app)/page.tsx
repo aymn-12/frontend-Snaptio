@@ -251,6 +251,13 @@ export default function HomePage() {
       platform: store.videoInfo?.platform, duration: store.videoInfo?.duration,
     }).catch(() => {});
 
+    // ── DIRECT BYPASS (SHABAKATY) ──
+    if (fmt.formatId === "direct" && fmt.url) {
+      toast.success("Download ready!");
+      downloadToDevice(fmt.url, store.videoInfo?.title || "video");
+      return;
+    }
+
     toast.info("Preparing your high-quality video...");
     try {
       const res = await api.post("/download/process-async", {
