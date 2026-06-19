@@ -55,6 +55,48 @@ const FEATURES = [
   },
 ];
 
+const extractVideoMetadata = (url: string): Promise<{ duration: number; thumbnail: string | null }> => {
+  return new Promise((resolve) => {
+    const video = document.createElement("video");
+    video.crossOrigin = "anonymous";
+    video.src = url;
+    video.muted = true;
+    video.playsInline = true;
+
+    const timeout = setTimeout(() => {
+      resolve({ duration: 0, thumbnail: null });
+    }, 5000);
+
+    video.addEventListener("loadeddata", () => {
+      clearTimeout(timeout);
+      let thumbnail = null;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 360;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          thumbnail = canvas.toDataURL("image/jpeg");
+        }
+      } catch (e) {
+        console.warn("Could not generate thumbnail due to CORS error", e);
+      }
+      resolve({
+        duration: video.duration && !isNaN(video.duration) ? Math.floor(video.duration) : 0,
+        thumbnail
+      });
+    });
+
+    video.addEventListener("error", () => {
+      clearTimeout(timeout);
+      resolve({ duration: 0, thumbnail: null });
+    });
+    
+    video.load();
+  });
+};
+
 export default function HomePage() {
   const [url, setUrl] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -85,10 +127,14 @@ export default function HomePage() {
     // Since Render servers are outside Iraq, they can't access Shabakaty.
     // We bypass the backend entirely and pass the link directly to the user's browser.
     if (videoUrl.toLowerCase().includes("shabakaty.com") && videoUrl.toLowerCase().includes(".mp4")) {
-      const fakeData = {
-        title: "Shabakaty Video",
-        thumbnail: "https://via.placeholder.com/640x360.png/222222/FFFFFF?text=Shabakaty+Video",
-        duration: 0,
+      store.setStep("loading-info");
+      
+      const { duration, thumbnail } = await extractVideoMetadata(videoUrl);
+      
+      const realData = {
+        title: "Shabakaty Movie/Series",
+        thumbnail: thumbnail || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=640&auto=format&fit=crop", // Cinematic placeholder
+        duration: duration || 0,
         platform: "shabakaty",
         uploader: "EarthLink Network",
         _via_invidious: false,
@@ -105,8 +151,8 @@ export default function HomePage() {
           }
         ]
       };
-      videoInfoCache.set(videoUrl, fakeData);
-      store.setVideoInfo(fakeData);
+      videoInfoCache.set(videoUrl, realData);
+      store.setVideoInfo(realData);
       return;
     }
 
