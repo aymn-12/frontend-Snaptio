@@ -30,11 +30,11 @@ const PinterestIcon = () => (
 );
 
 const PLATFORMS = [
-  { name: "TikTok",   Icon: TikTokIcon,    color: "group-hover:text-foreground",     bg: "group-hover:bg-foreground/10" },
-  { name: "Twitter",  Icon: TwitterIcon,   color: "group-hover:text-sky-500",        bg: "group-hover:bg-sky-500/10" },
-  { name: "Instagram",Icon: InstagramIcon, color: "group-hover:text-pink-500",       bg: "group-hover:bg-pink-500/10" },
-  { name: "Facebook", Icon: FacebookIcon,  color: "group-hover:text-blue-600",       bg: "group-hover:bg-blue-600/10" },
-  { name: "Pinterest",Icon: PinterestIcon, color: "group-hover:text-red-500",        bg: "group-hover:bg-red-500/10" },
+  { name: "TikTok",   Icon: TikTokIcon,    color: "text-foreground", shadow: "hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]", glow: "group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" },
+  { name: "Twitter",  Icon: TwitterIcon,   color: "text-sky-400",    shadow: "hover:shadow-[0_0_20px_rgba(56,189,248,0.4)]", glow: "group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]" },
+  { name: "Instagram",Icon: InstagramIcon, color: "text-pink-500",   shadow: "hover:shadow-[0_0_20px_rgba(236,72,153,0.4)]", glow: "group-hover:drop-shadow-[0_0_8px_rgba(236,72,153,0.8)]" },
+  { name: "Facebook", Icon: FacebookIcon,  color: "text-blue-500",   shadow: "hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]", glow: "group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]" },
+  { name: "Pinterest",Icon: PinterestIcon, color: "text-red-500",    shadow: "hover:shadow-[0_0_20px_rgba(239,68,68,0.4)]", glow: "group-hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.8)]" },
 ];
 
 const FEATURES = [
@@ -334,19 +334,19 @@ export default function HomePage() {
         {store.step !== "info" && (
           <div className="flex flex-col items-center gap-4 mb-12 animate-in fade-in duration-500">
             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Supported Platforms</span>
-            <div className="flex flex-wrap items-center justify-center gap-3 max-w-2xl mx-auto">
-              {PLATFORMS.map(({ name, Icon, color, bg }) => (
-                <div key={name} className={`group flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-card/50 backdrop-blur-sm transition-all duration-300 hover:border-transparent hover:shadow-lg ${bg} cursor-default`}>
-                  <div className={`transition-colors duration-300 text-muted-foreground ${color}`}>
+            <div className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto">
+              {PLATFORMS.map(({ name, Icon, color, shadow, glow }) => (
+                <div key={name} className={`group flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border/60 bg-card/30 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 ${shadow} cursor-default`}>
+                  <div className={`transition-all duration-500 ${color} ${glow}`}>
                     <Icon />
                   </div>
-                  <span className={`text-sm font-medium transition-colors duration-300 text-muted-foreground ${color}`}>
+                  <span className={`text-sm font-semibold tracking-wide transition-all duration-500 ${color} ${glow}`}>
                     {name}
                   </span>
                 </div>
               ))}
-              <div className="flex items-center gap-2 px-4 py-2 rounded-xl border border-dashed border-border bg-transparent text-muted-foreground/60 hover:text-foreground hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 cursor-default">
-                <span className="text-sm font-semibold">+ 1,000 More</span>
+              <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-dashed border-border bg-transparent text-muted-foreground hover:text-foreground hover:border-primary/60 hover:bg-primary/5 hover:shadow-[0_0_15px_rgba(var(--primary),0.3)] transition-all duration-500 hover:-translate-y-1 cursor-default">
+                <span className="text-sm font-bold">+ 1,000 More</span>
               </div>
             </div>
           </div>
